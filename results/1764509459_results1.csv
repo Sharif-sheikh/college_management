@@ -1,0 +1,4 @@
+Student_ID,Session,Level,Department,Course_Code,Course_Name,Marks,Grade,GPA
+20230015,2022-2023,Honours,Computer Science,CSE101,Introduction to CSE,78,A,3.75
+20230015,2022-2023,Honours,Computer Science,CSE102,Programming in C,82,A,4
+20230016,2022-2023,Honours,Computer Science,CSE101,Introduction to CSE,65,B,3.25

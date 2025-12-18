@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 950px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      color: #333;
+    }
+    .card-header {
+      background: #003366;
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+      font-size: 1.3rem;
+      font-weight: 600;
+      padding: 15px;
+    }
+    .form-label { font-weight: 500; }
+    input, select, textarea {
+      border-radius: 8px !important;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+      transition: 0.3s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #003366;
+      outline: none;
+      box-shadow: 0 0 6px rgba(60,141,188,0.3);
+    }
+    .btn-custom {
+      background: #003366;
+      border: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      padding: 10px 20px;
+      color: #fff;
+    }
+    .btn-custom:hover {
+      background: #2e6da4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .btn-warning { border-radius: 8px; font-weight: 600; }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 25px 0 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #003366;
+    }
+    textarea { resize: none; }
+    .input-group-text { cursor: pointer; }
+    #strength, #match { font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="card p-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="fas fa-user-graduate"></i> Student Registration</span>
+      <a href="./index.html" class="btn btn-light btn-sm fw-bold"><i class="fas fa-arrow-left"></i>Go Back</a>
+    </div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data" action="register_action.php">
+
+        <!-- Personal Info -->
+        <div class="section-title"><i class="fas fa-id-card"></i> Personal Information</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label"><b>Full Name (English)</b></label>
+            <input type="text" class="form-control" name="full_name_en" placeholder="Full Name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Full Name (Bangla)</b></label>
+            <input type="text" class="form-control" name="full_name_bn" placeholder="পূর্ণ নাম" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Date Of Birth</b></label>
+            <input type="date" class="form-control" name="dob" placeholder="DOB">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>ID</b></label>
+            <input type="text" class="form-control" name="student_id" placeholder="ID Number">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label"><b>Religion</b></label>
+            <select class="form-control" name="religion" required>
+              <option value="">Select Religion</option>
+              <option>Islam</option>
+              <option>Hinduism</option>
+              <option>Christianity</option>
+              <option>Buddhism</option>
+              <option>Others</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label"><b>Blood Group</b></label>
+            <select class="form-control" name="blood_group" required>
+              <option value="">Select Blood Group</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label"><b>Gender</b></label>
+            <select class="form-control" name="gender" required>
+              <option value="">Select Gender</option>
+              <option>Male</option><option>Female</option><option>Others</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Email</b></label>
+            <input type="email" class="form-control" name="email" placeholder="Email" required>
+          </div>
+
+          <!-- Password with toggle -->
+          <div class="col-md-6">
+            <label class="form-label"><b>Password</b></label>
+            <div class="input-group">
+              <input type="password" id="password" name="password" class="form-control" placeholder="Enter Password" required oninput="validatePassword()">
+              <span class="input-group-text" onclick="togglePassword('password', this)"><i class="fas fa-eye"></i></span>
+            </div>
+            <span id="strength"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><b>Confirm Password</b></label>
+            <div class="input-group">
+              <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Confirm Password" required oninput="validatePassword()">
+              <span class="input-group-text" onclick="togglePassword('confirm_password', this)"><i class="fas fa-eye"></i></span>
+            </div>
+            <span id="match"></span>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><b>Phone</b></label>
+            <input type="text" class="form-control" name="phone" placeholder="Phone Number" required>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label"><b>Profile Picture</b></label>
+            <input type="file" class="form-control" name="profile_picture" accept="image/*" required>
+          </div>
+        </div>
+
+        <!-- Family Info -->
+        <div class="section-title"><i class="fas fa-users"></i> Family Information</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label"><b>Father’s Name</b></label>
+            <input type="text" class="form-control" name="father_name" placeholder="Father's Name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Mother’s Name</b></label>
+            <input type="text" class="form-control" name="mother_name" placeholder="Mother's Name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Present Address</b></label>
+            <textarea class="form-control" rows="3" name="present_address" placeholder="Present Address"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label"><b>Permanent Address</b></label>
+            <textarea class="form-control" rows="3" name="permanent_address" placeholder="Permanent Address"></textarea>
+          </div>
+        </div>
+
+        <!-- Academic Info -->
+        <div class="section-title"><i class="fas fa-book-open"></i> Academic Information</div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label"><b>Education Level</b></label>
+            <select class="form-control" name="education_level" required>
+              <option value="">Select One</option>
+              <option>Higher Secondary</option>
+              <option>Degree (Pass)</option>
+              <option>Honours</option>
+              <option>Masters</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label"><b>Department</b></label>
+            <select class="form-control" name="department" required>
+              <option value="">Select One</option>
+              <option>Math</option>
+              <option>Accounting</option>
+              <option>Bangla</option>
+              <option>English</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label"><b>Session</b></label>
+            <select class="form-control" name="session" required>
+              <option value="">Select One</option>
+              <option>2020-2021</option>
+              <option>2021-2022</option>
+              <option>2022-2023</option>
+              <option>2023-2024</option>
+              <option>2024-2025</option>
+              <option>2025-2026</option>
+              <option>2026-2027</option>
+              <option>2027-2028</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a href="/login" class="btn btn-warning fw-bold"><i class="fas fa-times"></i>Cancel</a>
+          <button type="submit" class="btn btn-custom" id="submit"><i class="fas fa-save"></i>Save</button>
+        </div>
+        <a href="../index.html" class="btn btn-light btn-sm fw-bold">Go Home Page</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function validatePassword() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm_password').value;
+      const strength = document.getElementById('strength');
+      const match = document.getElementById('match');
+      const submitButton = document.getElementById('submit');
+
+      const uppercase = /[A-Z]/;
+      const lowercase = /[a-z]/;
+      const numbers = /[0-9]/;
+      const special = /[!@#$%^&*]/;
+      const minLength = 8;
+
+      if (password.length >= minLength &&
+          uppercase.test(password) &&
+          lowercase.test(password) &&
+          numbers.test(password) &&
+          special.test(password)) {
+        strength.textContent = 'Strong Password';
+        strength.style.color = 'green';
+      } else {
+        strength.textContent = 'At least 8 characters, 1 uppercase, 1 number, 1 special character';
+        strength.style.color = 'red';
+      }
+
+      if (password !== confirmPassword) {
+        match.textContent = 'Passwords do not match';
+        match.style.color = 'red';
+        submitButton.disabled = true;
+      } else {
+        match.textContent = '';
+        submitButton.disabled = false;
+      }
+    }
+
+    function togglePassword(fieldId, span) {
+      const input = document.getElementById(fieldId);
+      const icon = span.querySelector('i');
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinajpur Govt. City College</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ---------- Fixed Header & Nav ---------- */
+        header, nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header img {
+            height: 70px;
+            width: auto;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        nav {
+            background: #00509e;
+            padding: 10px;
+            text-align: center;
+            top: 135px;  /* pushes nav below header */
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background: #ffec;
+            color: #003366;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* ---------- Scrollable Content ---------- */
+        .content {
+            margin-top: 140px; /* create space for fixed header + nav */
+        }
+
+        .hero-box {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+        }
+
+        /* Dropdown Payment Menu */
+.dropdown {
+    display: inline-block;
+    position: relative;
+}
+
+.dropbtn {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #003f7f;
+    min-width: 220px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    text-align: left;
+    border-radius: 5px;
+    z-index: 2000;
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 10px 15px;
+    display: block;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.dropdown-content a:hover {
+    background: #002f5c;
+    text-decoration: underline;
+}
+
+/* Show on Hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="College Logo">
+        </div>
+        <div class="header-text">
+            <h1>Dinajpur Government City College, Dinajpur</h1>
+            <h4 style="text-indent: 90px;">College Code: 5200 &nbsp; | &nbsp; College EIIN: 120818</h4>
+        </div>
+    </header>
+
+    <!-- Fixed Navigation -->
+    <nav>
+    <span class="menu-toggle">&#9776;</span>
+    <a href="index.html">Home</a>
+    <a href="about_us/about_us.html">About Us</a>
+    <a href="departments.html">Departments</a>
+    <a href="notice/index.php">Notices</a>
+    <a href="payment_system/form_fillup.html">Form Fillup</a>
+
+    <!--  Payment Dropdown -->
+    <div class="dropdown">
+        <a href="#" class="dropbtn">Payment ▼</a>
+        <div class="dropdown-content">
+            <a href="payment_method/check_form_status.php">Check Form Fill-up Status</a>
+            <a href="payment_method/check_payment_status.php">Check Payment Status</a>
+        </div>
+    </div>
+
+    <a href="student_result.php">Results</a>
+    <a href="contact.html">Contacts</a>
+    <a href="admin_login.php">Administrator</a>
+    <a href="Login_Page/index.html" class="login-btn">Login</a>
+</nav>
+
+
+    <!-- Scrollable Content -->
+    <div class="content">
+        <div class="hero">
+            <div class="hero-box">
+                <img src="gate.jpg" alt="Dinajpur Government College Gate">
+            </div>
+        </div>
+
+        <main>
+            <section>
+                <h2>College Intro.</h2>
+                <p>
+                    "Dinajpur Government City College is one of the premier educational institutions in Bangladesh. Here, students receive high-quality education and opportunities to participate in various co-curricular activities."
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Dinajpur Government City College, Dinajpur</p>
+        </footer>
+    </div>
+
+</body>
+</html>

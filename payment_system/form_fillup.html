@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Fill-up Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Exam Form Fill-up</h2>
+    <form action="submit_form.php" method="POST" enctype="multipart/form-data" id="fillupForm">
+        <h3>Student Information</h3>
+        
+        Student ID: <input type="text" name="student_id" required><br>
+        Registration No: <input type="text" name="registration_no" required><br>
+        Full Name: <input type="text" name="full_name" required><br>
+        Department: <input type="text" name="department"><br>
+        Session: <input type="text" name="session"><br>
+        Year: <input type="text" name="year"><br>
+        Email: <input type="email" name="email"><br>
+        Phone: <input type="text" name="phone"><br>
+        Upload Photo: <input type="file" name="photo" accept="image/*"><br>
+
+        <h3>Exam Details</h3>
+        Exam Type: 
+        <select name="exam_type" required>
+            <option value="Pre-Test">Pre-Test</option>
+            <option value="Test">Test</option>
+            <option value="Final">Final</option>
+        </select><br>
+        
+        Subject List : <input type="text" placeholder="subjects name with subject code separated by comma" name="subject_list"><br>
+        Exam Year: <input type="number" name="exam_year"><br><br><br>
+
+        <div class="center-btn">
+            <button type="submit">Confirm & Submit</button>
+        </div><br><br>
+
+        
+
+        <!-- Hidden payment section -->
+        <div id="paymentInterface" class="payment-section" style="display:none;">
+            <h3>Select Payment Gateway (Optional)</h3>
+            <div class="payment-options">
+                <label>
+                    <input type="radio" name="payment_method" value="Bkash">
+                    <img src="bkash.jpg" alt="Bkash">
+                </label>
+                <label>
+                    <input type="radio" name="payment_method" value="Nagad">
+                    <img src="Nagad.jpg" alt="Nagad">
+                </label>
+                <label>
+                    <input type="radio" name="payment_method" value="Rocket">
+                    <img src="Rocket.jpg" alt="Rocket">
+                </label>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const paymentButton = document.getElementById('paymentButton');
+    const paymentInterface = document.getElementById('paymentInterface');
+
+    paymentButton.addEventListener('click', function() {
+        paymentInterface.style.display = 'block';
+        paymentButton.style.display = 'none';
+    });
+</script>
+</body>
+</html>
